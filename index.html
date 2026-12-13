@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schooly - The Road to A+</title>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <style>
+        body { font-family: Arial, Helvetica, sans-serif; }
+        .lesson {
+            border: 1px solid #333;
+            padding: 10px;
+            margin-bottom: 8px;
+            width: 300px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{title}}</h1>
+        <h2>{{openingMessage}}</h2>
+        <p>{{noticeMesage}}</p>
+        <p>These are the lessons available:</p>
+
+        <div v-for="lesson in lessons" class="lesson">
+           <figure>
+                <img v-bind:src="lesson.Visuals.image" v-bind:alt="lesson.Visuals.alt" width=300>
+            </figure>
+            <p>Students will cover: {{lesson.Description}}</p>
+            <p>Location: {{lesson.Location}}</p>
+            <p>Price: {{lesson.Price}}</p>
+            <p>Teacher: {{lesson.Teacher}}</p>
+            <p>Available Spaces: {{lesson.availableSpaces}}</p>
+        </div>
+
+    
+    </div>
+
+    <script type="module">
+        const {createApp} = Vue
+        const app = createApp({
+            data(){
+                return{
+                    title:"Schooly - The Road to A+",
+                    openingMessage: "Welcome to Schooly! We offer after school lessons and activities to help you succeed.",
+                    noticeMesage: "**Take note all lessions take place at Schooly Headquarters, 153 Watermeyer Street.",
+                    lessons:[
+                        {
+                            Subject:"English",
+                            Description:"Cambridge syllabus for grammar, reading, writing and speaking.",
+                            Location: "CHGO1",
+                            Price: "$10/hour",
+                            Teacher: "Rita Manguchi",
+                            availableSpaces: 5,
+                            Visuals: {
+                                name: "English",
+                                image: "images/english.png",
+                                alt: "English picture"
+                            }
+                        },
+
+                        {
+                            Subject:"Math",
+                            Description:"Cambridge syllabus for algebra, geometry, calculus and statistics.",
+                            Location: "CHGO2",
+                            Price: "$20/hour",
+                            Teacher: "John Nyika",
+                            availableSpaces: 5,
+                            Visuals: {
+                                name: "Math",
+                                image: "images/maths.png",
+                                alt: "Math picture"
+                            }
+                        },
+
+                        {
+                            Subject:"Science",
+                            Description:"Cambridge syllabus for physics, chemistry and biology.",
+                            Location: "CHGO3",
+                            Price: "$20/hour",
+                            Teacher: "John Nyika",
+                            availableSpaces: 5,
+                            Visuals: {
+                                name: "Science",
+                                image: "images/science.png",
+                                alt: "Science picture"
+                            }
+                        }
+
+                    ]
+                   
+                }
+            }
+        })
+        app.mount('#app')
+    </script>
+</body>
+</html>
